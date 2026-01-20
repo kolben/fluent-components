@@ -1,5 +1,5 @@
-import * as AxisIllustrations from "@axiscommunications/fluent-illustrations";
-import { AxisIllustrationProps } from "@axiscommunications/fluent-illustrations";
+import * as AxisIllustrations from "@axiscommunications/fluent-illustrations/cdn";
+import { AxisIllustrationProps } from "@axiscommunications/fluent-illustrations/cdn";
 import React from "react";
 
 export type TVariant = "All" | "Light" | "Dark";

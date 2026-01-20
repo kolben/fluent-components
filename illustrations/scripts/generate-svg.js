@@ -1,8 +1,8 @@
 import { ILLUSTRATION_DARK, ILLUSTRATION_LIGHT } from "./constants.js";
 import { checkDirectory, clearDirectory, copyFiles } from "./file-processor.js";
-import { parseParamsGenerateSVG } from "./params.js";
+import { parseParams } from "./params.js";
 
-const config = parseParamsGenerateSVG();
+const config = parseParams();
 main(config);
 
 function main({ from, to }) {

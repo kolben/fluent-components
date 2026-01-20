@@ -6,9 +6,9 @@ import {
   readAllFiles,
   writeToFile,
 } from "./file-processor.js";
-import { parseParamsGenerateREACT } from "./params.js";
+import { parseParams } from "./params.js";
 
-const config = parseParamsGenerateREACT();
+const config = parseParams();
 main(config);
 
 function main({ from, to }) {

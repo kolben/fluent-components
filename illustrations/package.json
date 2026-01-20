@@ -15,17 +15,23 @@
     ".": {
       "types": "./lib/index.d.ts",
       "import": "./lib/index.js"
+    },
+    "./cdn": {
+      "import": "./lib/cdn/index.js",
+      "types": "./lib/cdn/index.d.ts"
     }
   },
   "files": ["lib"],
   "scripts": {
     "prebuild": "pnpm run -C ../theme build",
-    "build": "pnpm prebuild && pnpm build:types && pnpm build:esm",
+    "build": "pnpm prebuild && pnpm build:types && pnpm build:esm && pnpm build:cdn",
     "build:esm": "esbuild --format=esm --bundle --sourcemap --packages=external --outdir=lib src/index.ts",
+    "build:cdn": "esbuild --define:process.env.CDN_URL=\\\"http://localhost:3000/fluent-components/12.1\\\" --format=esm --bundle --sourcemap --packages=external --outdir=lib/cdn src/cdn/index.ts",
     "build:types": "tsc -p tsconfig.build.json",
     "check:unused-deps": "depcheck . --config=depcheck.yml",
-    "illustrations:build-react": "pnpm run illustrations:generate-svg && pnpm run illustrations:optimize-svg && pnpm illustrations:generate-react",
+    "illustrations:build-react": "pnpm run illustrations:generate-svg && pnpm run illustrations:optimize-svg && pnpm illustrations:generate-react && pnpm illustrations:generate-cdn",
     "illustrations:deploy": "mkdir -p src && pnpm illustrations:build-react && cp -a dist/react/* src && biome format --write src",
+    "illustrations:generate-cdn": "node scripts/generate-cdn.js --from ./dist/svg --to ./dist/cdn",
     "illustrations:generate-react": "node scripts/generate-react.js --from ./dist/svg --to ./dist/react",
     "illustrations:generate-svg": "node scripts/generate-svg.js --from ./assets --to ./dist/svg",
     "illustrations:optimize-svg": "svgo --config=.svgo.yml -f ./dist/svg",

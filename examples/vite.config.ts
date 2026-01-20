@@ -1,10 +1,21 @@
 import path from "path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: "../illustrations/dist/svg/*",
+          dest: "12.1",
+        },
+      ],
+    }),
+  ],
   server: {
     port: 3000,
   },
@@ -31,6 +42,9 @@ export default defineConfig({
       ),
       "@axiscommunications/fluent-slider": path.resolve(
         "../components/slider/src/index.ts"
+      ),
+      "@axiscommunications/fluent-illustrations/cdn": path.resolve(
+        "../illustrations/lib/cdn/index.js"
       ),
       "@axiscommunications/fluent-illustrations": path.resolve(
         "../illustrations/src/index.ts"
